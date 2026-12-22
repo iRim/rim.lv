@@ -1,32 +1,32 @@
 {
-  "_date-CdT3zcZ7.js": {
-    "file": "assets/date-CdT3zcZ7.js",
+  "_date-Bf32k-iO.css": {
+    "file": "assets/date-Bf32k-iO.css",
+    "src": "_date-Bf32k-iO.css"
+  },
+  "_date-BgT7uIh5.js": {
+    "file": "assets/date-BgT7uIh5.js",
     "name": "date",
     "css": [
-      "assets/date-rNk4Jn38.css"
+      "assets/date-Bf32k-iO.css"
+    ]
+  },
+  "_main-Bb6dPlHn.js": {
+    "file": "assets/main-Bb6dPlHn.js",
+    "name": "main",
+    "imports": [
+      "_date-BgT7uIh5.js"
     ],
     "assets": [
       "assets/photo-BgXTQMJE.webp"
     ]
   },
-  "_date-rNk4Jn38.css": {
-    "file": "assets/date-rNk4Jn38.css",
-    "src": "_date-rNk4Jn38.css"
-  },
-  "_main-DJ5voA0R.js": {
-    "file": "assets/main-DJ5voA0R.js",
-    "name": "main",
-    "imports": [
-      "_date-CdT3zcZ7.js"
-    ]
-  },
   "pdf.html": {
-    "file": "assets/pdf-BpmWMmxC.js",
+    "file": "assets/pdf-D-o8cQMP.js",
     "name": "pdf",
     "src": "pdf.html",
     "isEntry": true,
     "imports": [
-      "_date-CdT3zcZ7.js"
+      "_date-BgT7uIh5.js"
     ]
   },
   "src/img/photo.webp": {
