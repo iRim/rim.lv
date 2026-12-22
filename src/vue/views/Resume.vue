@@ -51,8 +51,8 @@ function downloadPdf() {
 
       <div class="resume-intro">
         <ResumeProfile :title="i18n.labels.profile" :description="header.description" />
-        <ResumeSkills :title="i18n.labels.skills" :groups="siteContent.skillGroups" />
         <ResumeLanguages :title="i18n.labels.languages" :languages="languages" />
+        <ResumeSkills :title="i18n.labels.skills" :groups="siteContent.skillGroups" />
       </div>
 
       <ResumeExpertise :title="i18n.labels.expertise" :items="siteContent.expertise" />
