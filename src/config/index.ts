@@ -15,25 +15,42 @@ export const languages: Record<string, string> = {
 export const header = {
   title: 'Ihor Rusenko',
   description:
-    'Full-stack web developer with commercial and freelance experience since 2010.' +
-    ' I develop, modernize, and maintain web applications with a focus on stability and scalability.' +
-    ' My work includes PHP and Laravel backends, JavaScript and Vue.js interfaces, database design and optimization, API development and integration, and legacy code modernization.',
+    'Full-stack web developer since 2010, with experience on sites serving over 10,000 unique visitors per day.' +
+    ' I design applications from scratch, build Laravel APIs and Vue.js interfaces, and modernize legacy PHP.' +
+    ' I optimize code and databases, review code, and write Laravel and Playwright tests.' +
+    ' I use AI for code generation, debugging, refactoring, technical analysis, and workflow automation.',
 }
 
 export const siteContent = {
   role: 'Full-Stack Web Developer',
   specialism: 'PHP / Laravel / JavaScript / Vue.js',
   skillGroups: {
-    Backend: ['PHP', 'Laravel', 'Yii', 'Kohana', 'CodeIgniter', 'Slim', 'Fat-Free', 'REST API'],
-    Frontend: ['JavaScript', 'Vue.js', 'React', 'jQuery', 'HTML5', 'CSS3', 'Sass', 'Tailwind CSS'],
-    'Data & tools': [
-      'MySQL',
-      'MongoDB',
-      'ScyllaDB',
-      'Redis',
-      'Elasticsearch',
-      'Memcached',
-      'WebSocket',
+    Backend: [
+      'PHP', 'Laravel', 'Yii', 'Kohana', 'CodeIgniter', 'Slim', 'Fat-Free',
+      'Spiral', 'RoadRunner', 'Custom PHP frameworks',
+    ],
+    Frontend: [
+      'JavaScript (ES6+)', 'Vanilla JavaScript', 'Vue.js', 'React', 'jQuery',
+      'HTML5', 'CSS3', 'Sass', 'Tailwind CSS',
+    ],
+    Databases: ['MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'ScyllaDB', 'CouchDB'],
+    'Caching & Search': ['Redis', 'Memcached', 'Elasticsearch', 'Sphinx'],
+    'APIs & Integrations': ['REST APIs', 'WebSocket', 'Firebase', 'Payment gateways', 'Email and SMS APIs'],
+    'CMS & Templates': ['WordPress', 'Drupal', 'Twig'],
+    Architecture: ['OOP', 'MVC', 'SOLID', 'Design patterns', 'ORM', 'Queues', 'Background jobs', 'Cron'],
+    'Database Engineering': ['SQL optimization', 'Indexing', 'Database migrations'],
+    Security: ['Authentication', 'Authorization', 'JWT', 'OAuth 2.0'],
+    'DevOps & Build': ['Linux', 'Docker', 'Nginx', 'Apache', 'Composer', 'npm', 'Vite', 'Webpack'],
+    'Testing & Tools': ['Laravel testing', 'Playwright', 'Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jira'],
+    'AI & automation': [
+      'AI-assisted Development',
+      'Agentic Coding',
+      'Prompt Engineering',
+      'Code Review & Refactoring',
+      'AI-assisted Testing',
+      'MCP Integration',
+      'Specification-Driven Development (SDD)',
+      'n8n',
     ],
   },
   expertise: [
@@ -85,8 +102,7 @@ export const workExperience: WorkExperienceInterface[] = [
     description:
       'Mainly commercial projects for Ukrainian market, internet stores, corporate sites and projects support.',
     highlights: [
-      'Commercial projects for the Ukrainian market, including online stores and corporate sites',
-      'Project support and maintenance',
+      'Built and maintained online stores and corporate websites for the Ukrainian market',
     ],
     technologies: ['PHP', 'Yii', 'MySQL', 'Memcached', 'jQuery', 'HTML5', 'CSS3'],
   },
@@ -98,8 +114,7 @@ export const workExperience: WorkExperienceInterface[] = [
     },
     description: 'Small commercial projects for USA.',
     highlights: [
-      'Development of small commercial projects for the US market',
-      'Backend and frontend implementation with REST API integrations',
+      'Built web applications for US clients and integrated REST APIs',
     ],
     technologies: [
       'PHP',
@@ -123,8 +138,7 @@ export const workExperience: WorkExperienceInterface[] = [
       'More than 10 small and medium projects. servicebox.ru – is a catalog of masters and companies in Russia providing service and repair, answer technical questions of users.',
     highlights: [
       'Delivered more than 10 small and medium-sized web projects',
-      'Developed servicebox.ru, a catalog of service providers and companies',
-      'Implemented user questions and technical answers functionality',
+      'Built servicebox.ru, a service provider directory with a technical Q&A feature',
     ],
     technologies: [
       'PHP',
@@ -152,8 +166,7 @@ export const workExperience: WorkExperienceInterface[] = [
     description:
       'hssports.com - site displays statistics according to schools teams, players and sports',
     highlights: [
-      'Developed hssports.com for school teams, players, and sports statistics',
-      'Implemented data presentation and navigation for sports-related records',
+      'Built hssports.com to display school sports statistics by team and player',
     ],
     technologies: ['PHP', 'Laravel', 'JavaScript', 'jQuery', 'MySQL', 'HTML5', 'CSS3'],
   },
@@ -251,8 +264,8 @@ export const workExperience: WorkExperienceInterface[] = [
     description:
       'Full-stack development of a commercial trading platform, covering backend logic, front-end implementation, responsive layouts, and cross-browser compatibility.',
     highlights: [
-      'Development of a commercial trading platform',
-      'Backend logic, front-end implementation, responsive layouts, and cross-browser compatibility',
+      'Developed backend logic and frontend features for a commercial trading platform',
+      'Built responsive layouts and ensured cross-browser compatibility',
     ],
     technologies: ['PHP', 'Laravel', 'JavaScript', 'Vue.js', 'MySQL', 'Redis', 'HTML5', 'CSS3'],
   },

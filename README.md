@@ -1,29 +1,33 @@
-# This is my site
+# rim.lv
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal portfolio and resume site built with Vue 3 and Vite.
 
-## Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Development
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+## Build and resume exports
 
 ```sh
 npm run build
 ```
+
+Start the preview server in one terminal:
+
+```sh
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+With the server running, generate and verify the resume PDF in another terminal:
+
+```sh
+node prerender.js
+node update-sitemap.js
+node generate-pdf.js
+node verify-build.js
+```
+
+The portfolio links to one resume at `/Ihor_Rusenko_Resume.pdf`. The internal `/pdf.html` renders the single-column Vue template. Playwright prints it once on A4. CI removes the internal HTML entry after verification.

@@ -24,4 +24,4 @@ if (!pdf.subarray(0, 5).equals(Buffer.from('%PDF-')) || pdf.length < 20000) {
   throw new Error('Generated PDF is missing or unexpectedly small')
 }
 
-console.log(`Build verification passed: PDF ${pdf.length} bytes`)
+console.log('Build verification passed. Resume size in bytes', pdf.length)
