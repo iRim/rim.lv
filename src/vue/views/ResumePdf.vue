@@ -1,133 +1,71 @@
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faMapMarkerAlt } from '@fortawesome/free-solid-svg-icons'
+import { faGlobe, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 import { header, languages, siteContent, socials, workExperience } from '@/config'
 import { i18n } from '@/config/i18n'
 import { formatDate } from '@/utils/date'
-import avatar from '@/img/photo.webp'
 
-const contactLinks = socials.map((social) => ({
-  ...social,
-  external: !social.url.startsWith('mailto:'),
-}))
+const links = socials.filter(({ name }) => name !== 'Email')
+const email = socials.find(({ name }) => name === 'Email')
+const jobs = [...workExperience].reverse()
 
-function formatPeriod(period) {
-  const from = formatDate(period.from, i18n.dateFormat, i18n.locale)
-  const to = period.to ? formatDate(period.to, i18n.dateFormat, i18n.locale) : i18n.labels.present
-
-  return `${from} – ${to}`
+function displayUrl(url) {
+  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 }
 
-function companyName(item) {
-  return item.freelance ? i18n.labels.freelance : item.company
+function periodLabel({ from, to }) {
+  const month = (date) => formatDate(date, i18n.dateFormat, i18n.locale)
+  return `${month(from)} – ${to ? month(to) : i18n.labels.present}`
 }
 </script>
 
 <template>
-  <main class="pdf-shell">
-    <article class="pdf-page">
-      <header class="pdf-header">
-        <img
-          class="pdf-avatar"
-          :src="avatar"
-          :alt="header.title"
-          width="132"
-          height="132"
-          loading="eager"
-          decoding="async"
-        />
-        <div class="pdf-identity">
-          <p class="pdf-kicker">{{ i18n.labels.curriculumVitae }}</p>
-          <h1>{{ header.title }}</h1>
-          <p class="pdf-role">{{ siteContent.role }}</p>
-          <p class="pdf-specialism">{{ siteContent.specialism }}</p>
-          <nav class="pdf-contact-list" :aria-label="i18n.labels.contactInformation">
-            <a
-              v-for="contact in contactLinks"
-              :key="contact.name"
-              :href="contact.url"
-              :target="contact.external ? '_blank' : undefined"
-              :rel="contact.external ? 'noopener noreferrer' : undefined"
-            >
-              <FontAwesomeIcon :icon="contact.icon" aria-hidden="true" />
-              <span>{{ contact.title }}</span>
-            </a>
-            <span class="pdf-contact-item">
-              <FontAwesomeIcon :icon="faMapMarkerAlt" aria-hidden="true" />
-              <span>Ivano-Frankivsk region, Ukraine</span>
-            </span>
-          </nav>
-        </div>
-      </header>
-
-      <div class="pdf-intro">
-        <section class="pdf-section pdf-profile" aria-labelledby="pdf-profile-heading">
-          <h2 id="pdf-profile-heading">{{ i18n.labels.profile }}</h2>
-          <p>{{ header.description }}</p>
-        </section>
-
-        <section class="pdf-section pdf-skills" aria-labelledby="pdf-skills-heading">
-          <h2 id="pdf-skills-heading">{{ i18n.labels.skills }}</h2>
-          <div class="pdf-skill-groups">
-            <div
-              v-for="(group, name) in siteContent.skillGroups"
-              :key="name"
-              class="pdf-skill-group"
-            >
-              <h3>{{ name }}</h3>
-              <ul>
-                <li v-for="skill in group" :key="skill">{{ skill }}</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="pdf-section pdf-languages" aria-labelledby="pdf-languages-heading">
-          <h2 id="pdf-languages-heading">{{ i18n.labels.languages }}</h2>
-          <dl>
-            <div v-for="(level, language) in languages" :key="language">
-              <dt>{{ language }}</dt>
-              <dd>{{ level }}</dd>
-            </div>
-          </dl>
-        </section>
-      </div>
-
-      <section class="pdf-section pdf-expertise" aria-labelledby="pdf-expertise-heading">
-        <h2 id="pdf-expertise-heading">{{ i18n.labels.expertise }}</h2>
+  <main class="pdf-page">
+    <header>
+      <h1>{{ header.title }}</h1>
+      <p class="pdf-role">{{ siteContent.role }} <span>{{ siteContent.specialism }}</span></p>
+      <p class="pdf-contact">
+        <span><FontAwesomeIcon :icon="faLocationDot" aria-hidden="true" />Ivano-Frankivsk region, Ukraine</span>
+        <a v-if="email" :href="email.url"><FontAwesomeIcon :icon="email.icon" aria-hidden="true" />{{ email.title }}</a>
+        <a href="https://rim.lv" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon :icon="faGlobe" aria-hidden="true" />rim.lv</a>
+      </p>
+      <p class="pdf-contact">
+        <a v-for="link in links" :key="link.name" :href="link.url" target="_blank" rel="noopener noreferrer">
+          <FontAwesomeIcon :icon="link.icon" aria-hidden="true" />{{ displayUrl(link.url) }}
+        </a>
+      </p>
+    </header>
+    <section>
+      <h2>Professional Summary</h2>
+      <p>{{ header.description }}</p>
+    </section>
+    <section>
+      <h2>Technical Skills</h2>
+      <p v-for="(skills, group) in siteContent.skillGroups" :key="group">
+        <strong>{{ group }}:</strong> {{ skills.join(', ') }}
+      </p>
+    </section>
+    <section>
+      <h2>Professional Experience</h2>
+      <article v-for="job in jobs" :key="job.period.from.getTime()" class="pdf-job">
+        <h3>
+          {{ job.freelance ? i18n.labels.freelance : job.company }}
+          <span>— {{ job.position || siteContent.role }}</span>
+        </h3>
+        <p class="pdf-period">{{ periodLabel(job.period) }}</p>
         <ul>
-          <li v-for="item in siteContent.expertise" :key="item">{{ item }}</li>
+          <li v-for="point in job.highlights || [job.description]" :key="point">{{ point }}</li>
         </ul>
-      </section>
-
-      <section class="pdf-section pdf-experience" aria-labelledby="pdf-experience-heading">
-        <h2 id="pdf-experience-heading">{{ i18n.labels.experience }}</h2>
-        <div class="pdf-experience-list">
-          <article
-            v-for="(item, key) in [...workExperience].reverse()"
-            :key="key"
-            class="pdf-experience-entry"
-          >
-            <p class="pdf-experience-date">{{ formatPeriod(item.period) }}</p>
-            <div class="pdf-experience-content">
-              <header class="pdf-job-heading">
-                <h3>
-                  {{ item.position || siteContent.role }}
-                  <span class="pdf-company">— {{ companyName(item) }}</span>
-                </h3>
-              </header>
-              <ul class="pdf-highlights">
-                <li v-for="highlight in item.highlights || [item.description]" :key="highlight">
-                  {{ highlight }}
-                </li>
-              </ul>
-              <p class="pdf-technologies">
-                <strong>Technologies:</strong> {{ item.technologies.join(', ') }}.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-    </article>
+        <p class="pdf-stack"><strong>Technologies:</strong> {{ job.technologies.join(', ') }}</p>
+      </article>
+    </section>
+    <section class="pdf-languages">
+      <h2>Languages</h2>
+      <p>
+        <template v-for="(level, language, index) in languages" :key="language">
+          <span v-if="index"> · </span><strong>{{ language }}</strong> — {{ level }}
+        </template>
+      </p>
+    </section>
   </main>
 </template>
